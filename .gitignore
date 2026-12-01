@@ -12,28 +12,9 @@
 !/notebooks/guarded_trainer_visualizations.ipynb
 !/notebooks/kneedle_rd_analysis.ipynb
 !/notebooks/numpy_pytorch_cheatsheet.ipynb
-# Breaking-Point- & Muster-Notebooks
-!/notebooks/graph_communities_interpolation_vertices.ipynb
-!/notebooks/separation_vertices_proof.ipynb
-!/notebooks/pancreas_breaking_points.ipynb
-!/notebooks/pancreas_model_view_ablation.ipynb
-!/notebooks/ecg_varix_loop_breaking_point.ipynb
-!/notebooks/ising_2d_varix_breaking_point.ipynb
-!/notebooks/breaking_point_tcga_ecg.ipynb
-# Ausgewaehlte 300-DPI-Plots
-!/notebooks/input_space_4_datasets_umap.png
-!/notebooks/unified_6metrics_breaking_point.png
-!/notebooks/pancreas_graph_patterns_visual.png
-!/notebooks/pancreas_graph_beta_breaking_points.png
-!/notebooks/ecg_graph_patterns_and_bp.png
-!/notebooks/separation_vertices_proof.png
-!/notebooks/umap_modularity_key_vertices_4datasets.png
-!/notebooks/umap_modularity_beta_history.png
-!/notebooks/pancreas_master_breaking_point.png
-!/notebooks/pancreas_model_predictions_view.png
-!/notebooks/pancreas_recall_and_ablation.png
-!/notebooks/ising_2d_varix_dashboard.png
-!/notebooks/ising_2d_varix_model_view.png
+# Finale Core-Notebooks (alle Plots inline, keine losen PNGs)
+!/notebooks/tcga_latent_analysis_breaking_points.ipynb
+!/notebooks/thesis_core_4datasets_analysis.ipynb
 !/src/
 !/windows/
 
