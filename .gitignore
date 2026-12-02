@@ -15,6 +15,7 @@
 # Finale Core-Notebooks (alle Plots inline, keine losen PNGs)
 !/notebooks/tcga_latent_analysis_breaking_points.ipynb
 !/notebooks/thesis_core_4datasets_analysis.ipynb
+!/notebooks/online_auto_pattern_guard.ipynb
 !/src/
 !/windows/
 
