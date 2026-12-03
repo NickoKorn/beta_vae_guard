@@ -16,6 +16,8 @@
 !/notebooks/tcga_latent_analysis_breaking_points.ipynb
 !/notebooks/thesis_core_4datasets_analysis.ipynb
 !/notebooks/online_auto_pattern_guard.ipynb
+!/notebooks/01_posterior_collapse_lucas_guard.ipynb
+!/notebooks/02_structure_guard_3datasets.ipynb
 !/src/
 !/windows/
 
