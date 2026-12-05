@@ -5,10 +5,15 @@ Closed-loop ControlVAE-PI training for `Varix` (AUTOENCODIX) with Lucas $(\epsil
 ## Struktur
 
 - [`configs/`](configs/) – Experiment-Konfigurationen (`guarded_varix.json`, `guarded_varix_eps0_1.json`)
-- [`src/core_real_final/`](src/core_real_final/) – Trainer, PI-Scheduler, Datenloader & CLI
+- [`src/core_real_final/`](src/core_real_final/) – Trainer, ControlVAE-PI-Scheduler, Datenloader & CLI
+- [`src/analysis/`](src/analysis/) – Latent-Space- & Geometrie-/Topologie-Analysen (`latent.py`)
 - [`tests/`](tests/) – Unit- & Regressionstests
 - [`windows/`](windows/) – PowerShell-Startskripte & Windows-Requirements (RTX 5090 / CUDA 12.8)
-- [`notebooks/`](notebooks/) – Auswertungs-Notebooks (u. a. `kneedle_rd_analysis.ipynb`)
+- [`notebooks/`](notebooks/) – Reproduzierbare Thesis-Notebooks (alle Plots inline), u. a.:
+  - `08_tcga_3pillars_network_tda_zadu.ipynb` – Diskrete Cluster (TCGA): Network Science (`Modularity Q`) + `TDA` + `ZADU`
+  - `09_paul15_trajectory_zadu_network_tda.ipynb` – Kontinuierliche Y-Gabelung (`Paul15`): `ZADU` + Network + `TDA`
+  - `12_fucci_cellcycle_gudhi_h1_zadu.ipynb` – Biologischer Zellzyklus (`FUCCI U2OS`): $H_1$-Persistenz & `ZADU`
+  - `13_unified_s1_ring_vs_fucci_h1_zadu.ipynb` – Labor ($S^1$-Ring) vs. Realität (`FUCCI`): 70-Varianten-$H_1$-Studie & Live `ZADU + TDA` UND-Gate Guard + `ControlVAE-PI`
 
 ## Starten (Linux)
 

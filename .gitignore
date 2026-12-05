@@ -16,9 +16,23 @@
 !/notebooks/tcga_latent_analysis_breaking_points.ipynb
 !/notebooks/thesis_core_4datasets_analysis.ipynb
 !/notebooks/online_auto_pattern_guard.ipynb
+!/notebooks/00_dataset_gallery_input_space_patterns.ipynb
 !/notebooks/01_posterior_collapse_lucas_guard.ipynb
 !/notebooks/02_structure_guard_3datasets.ipynb
+!/notebooks/03_tcga_pan_cancer_4groups.ipynb
+!/notebooks/04_decomposed_fork_and_communicative_guard.ipynb
+!/notebooks/05_tda_bio_benchmarks_pbmc3k_cellcycle.ipynb
+!/notebooks/06_tda_physics_2d_ising.ipynb
+!/notebooks/07_newman_girvan_modularity_guard.ipynb
+!/notebooks/08_tcga_3pillars_network_tda_zadu.ipynb
+!/notebooks/09_paul15_trajectory_zadu_network_tda.ipynb
+!/notebooks/10_varix_circle_gudhi_h1.ipynb
+!/notebooks/11_varix_circle_1d_gudhi.ipynb
+!/notebooks/12_fucci_cellcycle_gudhi_h1_zadu.ipynb
+!/notebooks/12_varix_3d_ring_2d_latent_gudhi.ipynb
+!/notebooks/13_unified_s1_ring_vs_fucci_h1_zadu.ipynb
 !/src/
+!/tests/
 !/windows/
 
 **/.venv/

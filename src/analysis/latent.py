@@ -329,6 +329,108 @@ def local_curvature_and_tangent_stability(z, k=15, tangent_dim=None, max_samples
     return {"local_curvature": float(curv.mean()), "tangent_stability": float(np.clip(cos_angles, 0.0, 1.0).mean()), "tangent_dim": tdim}
 
 
+def high_curvature_points(z, k=15, tangent_dim=1, metric="tangent_angle_deg",
+                          top_q=0.90, top_k=None, k_angle=5,
+                          min_normal_variance=0.0, cyclic_order=None):
+    """Identify per-point local bending hotspots (high-curvature points) in Z.
+
+    Computes for every row of Z (preserving original indices):
+      - pca_normal_variance: share of local kNN variance orthogonal to local tangent_dim.
+      - tangent_angle_deg: median subspace angle [deg] to the k_angle nearest neighbors.
+      - menger_rms (optional): RMS-normalized 3-point Menger curvature along cyclic_order.
+    """
+    z = as_array(z).astype(np.float64)
+    n, d = z.shape
+    if n <= 3 or d < 2:
+        raise ValueError("Need at least 4 samples and 2 dimensions for curvature estimation")
+    tdim = max(1, min(d - 1, int(round(effective_rank(z)) if tangent_dim is None else tangent_dim)))
+    _, nbrs = _fit_knn(z, k)
+    patches = z[nbrs[:, 1:]]
+    _, svals, vh = np.linalg.svd(patches - patches.mean(axis=1, keepdims=True), full_matrices=False)
+    var = svals ** 2
+    tot = var.sum(axis=1)
+    normal_var = np.where(tot > 1e-12, var[:, tdim:].sum(axis=1) / np.maximum(tot, 1e-12), 0.0)
+
+    k_ang = max(1, min(k_angle, nbrs.shape[1] - 1))
+    vh_t = vh[:, :tdim, :]
+    ang_samples = np.empty((n, k_ang), dtype=np.float64)
+    for m_idx in range(k_ang):
+        cos_m = np.linalg.svd(np.einsum("mid,mjd->mij", vh_t, vh_t[nbrs[:, m_idx + 1]]), compute_uv=False)
+        # Largest principal angle corresponds to smallest singular value
+        ang_samples[:, m_idx] = np.degrees(np.arccos(np.clip(cos_m[:, -1], 0.0, 1.0)))
+    tangent_angle_deg = np.median(ang_samples, axis=1)
+
+    scores = {
+        "pca_normal_variance": normal_var,
+        "tangent_angle_deg": tangent_angle_deg,
+    }
+
+    if cyclic_order is not None:
+        order = np.asarray(cyclic_order, dtype=int)
+        if order.shape != (n,):
+            raise ValueError("cyclic_order must be a permutation of length len(z)")
+        rms = float(np.sqrt(np.mean(np.sum((z - z.mean(axis=0, keepdims=True)) ** 2, axis=1))))
+        zn = (z - z.mean(axis=0, keepdims=True)) / max(rms, 1e-12)
+        p_prev = zn[np.roll(order, 1)]
+        p_curr = zn[order]
+        p_next = zn[np.roll(order, -1)]
+        u, v, w = p_curr - p_prev, p_next - p_curr, p_next - p_prev
+        a = np.linalg.norm(u, axis=1)
+        b = np.linalg.norm(v, axis=1)
+        c = np.linalg.norm(w, axis=1)
+        # Area of triangle in arbitrary dimension via Gram determinant: 0.5*sqrt(|u|^2|v|^2 - (u.v)^2)
+        area2 = np.sqrt(np.maximum(0.0, (a * b) ** 2 - np.sum(u * v, axis=1) ** 2))
+        denom = a * b * c
+        menger_ordered = np.where(denom > 1e-12, 2.0 * area2 / np.maximum(denom, 1e-12), 0.0)
+        menger = np.empty(n, dtype=np.float64)
+        menger[order] = menger_ordered
+        scores["menger_rms"] = menger
+
+    if metric not in scores:
+        raise ValueError(f"Unknown metric {metric!r}; available: {sorted(scores)}")
+    primary = scores[metric]
+    eligible = (normal_var >= min_normal_variance) & np.isfinite(primary)
+    if not np.any(eligible):
+        return {
+            "indices": np.array([], dtype=int),
+            "mask": np.zeros(n, dtype=bool),
+            "threshold": float("nan"),
+            "metric": metric,
+            "tangent_dim": tdim,
+            "scores": scores,
+            "summary": {"mean": float("nan"), "median": float("nan"), "p90": float("nan"), "max": float("nan")},
+        }
+
+    elig_idx = np.flatnonzero(eligible)
+    elig_vals = primary[elig_idx]
+    if top_k is not None:
+        k_sel = max(1, min(int(top_k), len(elig_idx)))
+        sel_local = np.argsort(elig_vals)[::-1][:k_sel]
+        indices = elig_idx[sel_local]
+        threshold = float(primary[indices[-1]])
+    else:
+        threshold = float(np.quantile(elig_vals, top_q))
+        sel_idx = elig_idx[elig_vals >= threshold]
+        indices = sel_idx[np.argsort(primary[sel_idx])[::-1]]
+
+    mask = np.zeros(n, dtype=bool)
+    mask[indices] = True
+    return {
+        "indices": indices,
+        "mask": mask,
+        "threshold": threshold,
+        "metric": metric,
+        "tangent_dim": tdim,
+        "scores": scores,
+        "summary": {
+            "mean": float(np.mean(elig_vals)),
+            "median": float(np.median(elig_vals)),
+            "p90": float(np.quantile(elig_vals, 0.90)),
+            "max": float(np.max(elig_vals)),
+        },
+    }
+
+
 def prior_collapse_distance(z, eps=1e-8):
     """Gaussian 2-Wasserstein and Hellinger distance between q(z) and N(0, I)."""
     z = as_array(z).astype(np.float64)
