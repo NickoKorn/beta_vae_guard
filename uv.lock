@@ -243,28 +243,41 @@ name = "beta-guard-vae-local"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "anndata" },
     { name = "autoencodix" },
     { name = "gudhi" },
     { name = "matplotlib" },
+    { name = "networkx", version = "3.6.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "networkx", version = "3.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pandas" },
     { name = "pyarrow" },
+    { name = "scanpy", version = "1.11.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "scanpy", version = "1.12.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "scikit-learn" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "torch" },
+    { name = "umap-learn" },
     { name = "zadu" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "anndata" },
     { name = "autoencodix", git = "https://github.com/jan-forest/autoencodix_package.git?rev=b405aa3ec037552370805fb3c9f0324c3baa6895" },
     { name = "gudhi" },
     { name = "matplotlib" },
+    { name = "networkx" },
     { name = "numpy" },
     { name = "pandas" },
     { name = "pyarrow" },
+    { name = "scanpy" },
     { name = "scikit-learn" },
+    { name = "scipy" },
     { name = "torch" },
+    { name = "umap-learn" },
     { name = "zadu", specifier = ">=0.5.4" },
 ]
 
